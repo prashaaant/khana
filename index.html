@@ -100,9 +100,10 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-off
 .wk-day.today .wk-d b,.wk-day.today .wk-d span{color:var(--accent)}
 .wk-meals{display:flex;flex-direction:column;align-items:center;gap:var(--s4)}
 .wk-cell{display:flex;flex-direction:column;align-items:center;gap:var(--s2);min-width:0;text-align:center}
-.wk-stack{display:flex;justify-content:center;gap:var(--s2);width:100%}
+.wk-stack{display:flex;justify-content:center;width:100%}
 /* whole plates side by side, never cropped or overlapping; up to 4 fit on a 320px phone */
-.wk-ph{flex:0 1 112px;min-width:0;aspect-ratio:1;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.wk-ph{flex:0 1 104px;min-width:0;aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--bg);box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center}
+.wk-ph + .wk-ph{margin-left:calc(-1 * var(--s4))}   /* overlap like a stack; each circle still holds its whole plate */
 .wk-ph img{width:100%;height:100%;object-fit:cover;display:block} /* photos are 6:5 with the round plate centred, so a square shows the whole plate and trims only empty side margin */
 .wk-cell .nm{font:var(--t-m);font-weight:600;color:var(--ink)}
 .wk-cell .nm i{font-style:normal;font-weight:400;color:var(--muted)}
