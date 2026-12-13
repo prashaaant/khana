@@ -3258,7 +3258,12 @@ document.addEventListener("keydown", function(e){ if (!$("week").hidden) return;
    reload so it shows the right food. Never while the page is on screen, so a recipe never changes mid-cooking. */
 function mealOf(d){ return d.getHours() < 12 ? 0 : 1; }
 function freshen(){ var d = new Date(); if (d.getDay() !== todayIdx || mealOf(d) !== nowMeal) location.reload(); }
-document.addEventListener("visibilitychange", function(){ if (!document.hidden) freshen(); });
+/* keep the phone screen on while the page is open, so it doesn't go dark with dough on the cook's hands */
+var lock = null;
+function stayAwake(){ try { if (navigator.wakeLock && !document.hidden) navigator.wakeLock.request("screen").then(function(l){ lock = l; }, function(){}); } catch (e) {} }
+document.addEventListener("visibilitychange", function(){ if (!document.hidden){ freshen(); stayAwake(); } });
+document.addEventListener("pointerdown", function once(){ if (!lock || lock.released) stayAwake(); }, {passive:true});
+stayAwake();
 window.addEventListener("pageshow", function(e){ if (e.persisted) freshen(); });
 /* hide the dice while scrolling down (reading), show it again when scrolling up or at the top */
 var lastY = window.scrollY;
